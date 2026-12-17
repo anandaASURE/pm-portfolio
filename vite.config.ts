@@ -4,15 +4,22 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+const rootDir = import.meta.dirname;
+
 export default defineConfig(() => {
   return {
     base: './',
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      {
+        name: 'strip-raw-fallback-on-build',
+        apply: 'build',
+        transformIndexHtml(html) {
+          return html.replace(/\s*<script data-raw-fallback>[\s\S]*?<\/script>/g, '');
+        },
+      },
+      // Copies src/assets into dist/ and mirrors dist/ into docs/ for turnkey GitHub Pages hosting.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -20,14 +27,14 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
           if (fs.existsSync(distDir)) {
-            const docsDir = path.resolve(__dirname, 'docs');
+            const docsDir = path.resolve(rootDir, 'docs');
             fs.rmSync(docsDir, {recursive: true, force: true});
             fs.cpSync(distDir, docsDir, {recursive: true, force: true});
           }
@@ -42,7 +49,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {
