@@ -11,7 +11,13 @@ import {
   Layers,
   Linkedin,
 } from 'lucide-react';
-import { MAJOR_SKILLS, MajorSkill, OUTCOME_HIGHLIGHTS, PROFILE } from '../data/portfolioData';
+import {
+  MAJOR_SKILLS,
+  MajorSkill,
+  OUTCOME_HIGHLIGHTS,
+  PROFILE,
+  publicAsset,
+} from '../data/portfolioData';
 import {
   CardTintTone,
   ENABLE_TINTED_CARD_THEME,
@@ -30,8 +36,8 @@ interface HeroSectionProps {
 }
 
 const INSTITUTE_LOGOS = {
-  iiserTvm: '/assets/aistudio/image_277155e3.png',
-  iitDhanbad: '/assets/aistudio/image_789647e1.png',
+  iiserTvm: publicAsset('assets/aistudio/image_277155e3.png'),
+  iitDhanbad: publicAsset('assets/aistudio/image_789647e1.png'),
 };
 
 export function HeroSection({

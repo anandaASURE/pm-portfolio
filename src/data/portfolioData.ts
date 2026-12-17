@@ -1,5 +1,11 @@
 export type CaseStudyCategory = 'product' | 'systems';
 
+export const publicAsset = (relativePath: string): string => {
+  const base = import.meta.env.BASE_URL || './';
+  const cleanBase = base.endsWith('/') ? base : `${base}/`;
+  return `${cleanBase}${relativePath.replace(/^\/+/, '')}`;
+};
+
 export interface ArtifactSheet {
   id: string;
   label: string;
@@ -139,9 +145,9 @@ export const PROFILE = {
   linkedinDisplay: 'linkedin.com/in/ananda-jana-2a5a43356',
   github: 'https://github.com/anandaASURE',
   githubDisplay: 'github.com/anandaASURE',
-  resumePdfUrl: '/assets/aistudio/TARGET_MAIN_PRODUCT_M_RESUME_c3862cfd.pdf',
-  technicalResumePdfUrl: '/assets/aistudio/RESUME_ANANDA_7e90befb.pdf',
-  portraitUrl: '/assets/aistudio/001___THUMBNAIL__DesignREELcoverDAY3_8f977efa.png',
+  resumePdfUrl: publicAsset('assets/aistudio/TARGET_MAIN_PRODUCT_M_RESUME_c3862cfd.pdf'),
+  technicalResumePdfUrl: publicAsset('assets/aistudio/RESUME_ANANDA_7e90befb.pdf'),
+  portraitUrl: publicAsset('assets/aistudio/001___THUMBNAIL__DesignREELcoverDAY3_8f977efa.png'),
   summary:
     'BS-MS Data Science student at IISER Thiruvananthapuram (CGPA 9.81/10) with research experience translating an ISRO-funded imaging spec into a production pipeline and comparing 8 graph architectures at IIT (ISM) Dhanbad. Bringing quantitative rigor, clear PRDs, and engineering fluency into Product Management.',
   seekingLine:
@@ -597,7 +603,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 01 · Lock Screen',
         title: 'The 2:14 AM Notification Storm',
         subtitle: 'Without Quiet Pager: 47 unread alerts in 7 minutes',
-        imageUrl: '/assets/aistudio/s01-lock-screen_68e4e99f.png',
+        imageUrl: publicAsset('assets/aistudio/s01-lock-screen_68e4e99f.png'),
         imageAlt: 'Screen 01 Quiet Pager lock screen showing 47 unread alerts across 5 services at 02:14',
         whatHappens:
           'At 2:14 AM, a single database slowdown sets off a chain reaction across five connected services. The engineer wakes up to 47 buzzing alerts stacked on their lock screen, making it impossible to tell if there is one real problem or five.',
@@ -610,7 +616,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 02 · Inbox',
         title: 'One Calm Incident Card Instead of 47 Pages',
         subtitle: '47 alerts → 1 incident (INC-1042), while unrelated alerts stay separate',
-        imageUrl: '/assets/aistudio/s02-inbox_bda1376c.png',
+        imageUrl: publicAsset('assets/aistudio/s02-inbox_bda1376c.png'),
         imageAlt: 'Screen 02 Quiet Pager inbox showing INC-1042 Checkout failing card and separate batch-03 disk card',
         whatHappens:
           'Inside the app, all 47 checkout alerts are bundled into one clear card (INC-1042: Checkout failing) highlighting the five affected services and likely root cause (postgres-primary). Meanwhile, an unrelated disk warning (batch-03) stays in its own card so nothing important gets hidden.',
@@ -623,7 +629,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 03 · Incident Detail',
         title: 'Quick Blast-Radius & Timeline View',
         subtitle: 'See which errors fired most and when the spike started',
-        imageUrl: '/assets/aistudio/s03-incident-detail_9927ec4c.png',
+        imageUrl: publicAsset('assets/aistudio/s03-incident-detail_9927ec4c.png'),
         imageAlt: 'Screen 03 Incident detail showing 47 alerts donut ring, top error counts, and per-minute spike chart',
         whatHappens:
           'Tapping Inspect opens INC-1042. In seconds, the engineer sees 47 alerts grouped across 5 services, which specific errors dominate (19 pool exhausted, 16 HTTP 503s, 7 Redis timeouts), and a minute-by-minute bar chart showing the storm peaking around 02:08.',
@@ -636,7 +642,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 04 · Why Grouped',
         title: 'Showing the Reasoning, Not a Black Box',
         subtitle: 'Likely root cause, Medium 68% confidence & 3 simple clues',
-        imageUrl: '/assets/aistudio/s04-why-grouped_cd25b773.png',
+        imageUrl: publicAsset('assets/aistudio/s04-why-grouped_cd25b773.png'),
         imageAlt: 'Screen 04 Why grouped screen showing postgres-primary root cause, 68 percent confidence, and 3 evidence signals',
         whatHappens:
           'An app asking to silence alerts has to earn trust. This screen explains why those alerts were grouped: postgres-primary fired first at 02:07:03, 41 of 47 alerts arrived within 90 seconds, and the pattern resembles past incident INC-0987.',
@@ -649,7 +655,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 05 · Actions',
         title: 'Acknowledge & Silence Repeats in One Tap',
         subtitle: 'Focused triage sheet with a built-in safety promise',
-        imageUrl: '/assets/aistudio/s05-actions_864877dc.png',
+        imageUrl: publicAsset('assets/aistudio/s05-actions_864877dc.png'),
         imageAlt: 'Screen 05 Actions bottom sheet with Ack only, Escalate, Open runbook, and Ack plus mute repeats 30 min',
         whatHappens:
           'Tapping Act slides up a clean menu: Ack only, Escalate to backup, Open runbook, or the main action—"Ack + mute repeats 30 min." Notice how the count reflects 41 alerts from 4 services after splitting payments out, and clearly states: "New services will still page you."',
@@ -662,7 +668,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 06 · Acknowledged',
         title: 'Quiet Recovery Window With Live Guardrails',
         subtitle: '41 alerts silenced for 30:00 while watching separate services',
-        imageUrl: '/assets/aistudio/s06-acknowledged_18bceaa5.png',
+        imageUrl: publicAsset('assets/aistudio/s06-acknowledged_18bceaa5.png'),
         imageAlt: 'Screen 06 Acknowledged screen showing 41 alerts silenced, 30 minute mute countdown, and active guardrail notice',
         whatHappens:
           'Once muted, the engineer sees confirmation that 41 repeat alerts are held for 30 minutes with a live countdown timer. Just as important, the card lists services still being watched (payments-worker, batch-03) and reminds them any new service breaks right through.',
@@ -675,7 +681,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 07 · Resolve & Feedback',
         title: 'Measuring Noise Saved & Grouping Accuracy',
         subtitle: '47 pages avoided → 1 page received + quick YES / PARTLY / NO check',
-        imageUrl: '/assets/aistudio/s07-resolve-feedback_80eb4405.png',
+        imageUrl: publicAsset('assets/aistudio/s07-resolve-feedback_80eb4405.png'),
         imageAlt: 'Screen 07 Resolve screen showing 47 pages vs 1 page comparison and Was the grouping right YES PARTLY NO prompt',
         whatHappens:
           'When the outage ends, resolving INC-1042 shows the real impact—47 alerts collapsed down to 1 wake-up page—and asks one lightweight question: "Was the grouping right?" (YES, PARTLY, or NO) with an optional note.',
@@ -688,7 +694,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 08 · Settings',
         title: 'Transparent Tradeoffs & P1 Safety Switches',
         subtitle: 'Adjust the 30s / 90s / 5m window and protect critical services',
-        imageUrl: '/assets/aistudio/s08-settings_942d6fc8.png',
+        imageUrl: publicAsset('assets/aistudio/s08-settings_942d6fc8.png'),
         imageAlt: 'Screen 08 Settings screen showing 30s 90s 5m grouping window selector and P1/new service guardrail toggles',
         whatHappens:
           'Teams can tune how aggressively alerts group (30s, 90s default, or 5m) with plain-language guidance explaining the tradeoff: longer windows reduce more noise, but risk merging two separate outages. Safety switches let teams never group P1 payment alerts and always page for new services.',
@@ -701,7 +707,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         step: 'Screen 09 · Split Flow',
         title: 'Easy Undo: Pull Misgrouped Alerts Back Out',
         subtitle: 'One-tap escape hatch creates a separate incident cleanly',
-        imageUrl: '/assets/aistudio/s09-split_72912fd3.png',
+        imageUrl: publicAsset('assets/aistudio/s09-split_72912fd3.png'),
         imageAlt: 'Screen 09 Split alerts out bottom sheet showing 6 checked payments-worker alerts and Split 6 out button',
         whatHappens:
           'If grouping ever looks wrong—for example, payments-worker alerts actually came from an unrelated issue—tapping "Not right, split it" opens a checklist pre-selecting those 6 alerts. One tap on "Split 6 out" separates them into their own incident card.',
