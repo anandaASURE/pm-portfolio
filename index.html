@@ -25,5 +25,20 @@
   <body class="bg-[#FAF9F6] text-[#0B0B0C] antialiased selection:bg-[#FFE600] selection:text-[#0B0B0C]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var hasRawEntry = document.querySelector('script[src="/src/main.tsx"]');
+        var hasViteClient = document.querySelector('script[src*="@vite/client"]');
+        if (hasRawEntry && !hasViteClient) {
+          fetch('./docs/index.html', { method: 'HEAD' })
+            .then(function (res) {
+              if (res.ok) {
+                window.location.replace('./docs/' + window.location.search + window.location.hash);
+              }
+            })
+            .catch(function () {});
+        }
+      })();
+    </script>
   </body>
 </html>
