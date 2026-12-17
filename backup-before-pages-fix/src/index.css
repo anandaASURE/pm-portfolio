@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0b0b0c;
+    background-color: #faf9f6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle architectural drafting grid inspired by crisp editorial spec sheets */
+.bg-drafting-grid {
+  background-color: #faf9f6;
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 12, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 12, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-drafting-grid-white {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(11, 11, 12, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 12, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Refined brutalist button and card utilities with subtle 3px radius everywhere */
+.brutal-box {
+  border: 1.5px solid #0b0b0c;
+  border-radius: 3px;
+  box-shadow: 3px 3px 0px 0px #0b0b0c;
+}
+
+.brutal-box-sm {
+  border: 1.5px solid #0b0b0c;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0px 0px #0b0b0c;
+}
+
+.brutal-interactive {
+  border: 1.5px solid #0b0b0c;
+  border-radius: 3px;
+  box-shadow: 3px 3px 0px 0px #0b0b0c;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-interactive:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px 0px #0b0b0c;
+}
+
+.brutal-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #0b0b0c;
+}
+
+/* Standout Animated Quick Projects CTA inside Mobile & Desktop Profile Card */
+@keyframes quick-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.btn-quick-spotlight {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #0b0b0c;
+  border-radius: 3px;
+  box-shadow: 3.5px 3.5px 0px 0px #0b0b0c;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-quick-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+  animation: quick-sheen 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.btn-quick-spotlight:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5.5px 5.5px 0px 0px #0b0b0c;
+}
+
+.btn-quick-spotlight:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #0b0b0c;
+}
+
+/* Smooth editorial card hover motion */
+.editorial-card-hover {
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card-hover:hover {
+  transform: translate(-1.5px, -2px);
+  box-shadow: 5px 5px 0px 0px #0b0b0c;
+}
+
+/* Marquee divider animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Expensive editorial scroll-reveal choreography (GPU-composited only) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 820ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item[data-variant="editorial"] {
+  transform: translate3d(0, 20px, 0);
+  filter: blur(2px);
+}
+
+.reveal-item[data-variant="scale"] {
+  transform: translate3d(0, 18px, 0) scale(0.965);
+  filter: blur(5px);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
