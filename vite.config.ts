@@ -11,20 +11,37 @@ export default defineConfig(() => {
     base: './',
     build: {
       target: 'es2020',
+      rollupOptions: {
+        output: {
+          entryFileNames: 'assets/[name].js',
+          chunkFileNames: 'assets/[name].js',
+          assetFileNames: 'assets/[name].[ext]',
+        },
+      },
     },
     plugins: [
       react(),
       tailwindcss(),
+      // Ensure Vite always compiles from src/main.tsx during dev and build regardless of what is on disk
       {
-        name: 'strip-raw-fallback-on-build',
-        apply: 'build',
+        name: 'ensure-dev-and-build-entry',
+        enforce: 'pre',
         transformIndexHtml(html) {
+          if (!html.includes('/src/main.tsx')) {
+            html = html
+              .replace(/<link rel="stylesheet" crossorigin href="\.\/assets\/[^"]+">/g, '')
+              .replace(
+                /<script type="module" crossorigin src="\.\/assets\/[^"]+"><\/script>/g,
+                '<script type="module" src="/src/main.tsx"></script>'
+              );
+          }
           return html.replace(/\s*<script data-raw-fallback>[\s\S]*?<\/script>/g, '');
         },
       },
-      // Copies src/assets into dist/ and mirrors dist/ into docs/ for turnkey GitHub Pages hosting.
+      // Copies src/assets, mirrors to docs/, and synchronizes root assets/ and root index.html
+      // so the repository root IS a 100% self-contained static HTML/CSS/JS website for GitHub Pages root publishing.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'sync-root-static-website',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
@@ -37,9 +54,25 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
           if (fs.existsSync(distDir)) {
+            // 1. Mirror to docs/ as backup
             const docsDir = path.resolve(rootDir, 'docs');
             fs.rmSync(docsDir, {recursive: true, force: true});
             fs.cpSync(distDir, docsDir, {recursive: true, force: true});
+
+            // 2. Synchronize root assets/ with compiled dist/assets/
+            const rootAssetsDir = path.resolve(rootDir, 'assets');
+            const distAssetsDir = path.resolve(distDir, 'assets');
+            if (fs.existsSync(distAssetsDir)) {
+              fs.rmSync(rootAssetsDir, {recursive: true, force: true});
+              fs.cpSync(distAssetsDir, rootAssetsDir, {recursive: true, force: true});
+            }
+
+            // 3. Update root index.html to be the compiled static HTML
+            const rootIndexHtml = path.resolve(rootDir, 'index.html');
+            const distIndexHtml = path.resolve(distDir, 'index.html');
+            if (fs.existsSync(distIndexHtml)) {
+              fs.copyFileSync(distIndexHtml, rootIndexHtml);
+            }
           }
         },
       },
